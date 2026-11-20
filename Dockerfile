@@ -7,13 +7,17 @@
 # This file is based on these images:
 #
 #   - https://hub.docker.com/r/hexpm/elixir/tags - for the build image
-#   - https://hub.docker.com/_/debian?tab=tags&page=1&name=bullseye-20240612-slim - for the release image
+#   - https://hub.docker.com/_/debian?tab=tags&page=1&name=trixie-20261104-slim - for the release image
 #   - https://pkgs.org/ - resource for finding needed packages
-#   - Ex: hexpm/elixir:1.17.0-erlang-27.0-debian-bullseye-20240612-slim
+#   - Ex: hexpm/elixir:1.19.7-erlang-28.5.0.8-debian-trixie-20261104-slim
 #
-ARG ELIXIR_VERSION=1.17.0
-ARG OTP_VERSION=27.0
-ARG DEBIAN_VERSION=bullseye-20240612-slim
+# Keep OTP on a patched release: 28.5.0.7/.8 fixed the TLS client bugs of autumn
+# 2026 (CVE-2026-89422, CVE-2026-94200). The three ARGs must name an existing
+# hexpm/elixir tag, and the same Debian tag must exist for the runner image.
+#
+ARG ELIXIR_VERSION=1.19.7
+ARG OTP_VERSION=28.5.0.8
+ARG DEBIAN_VERSION=trixie-20261104-slim
 
 ARG BUILDER_IMAGE="hexpm/elixir:${ELIXIR_VERSION}-erlang-${OTP_VERSION}-debian-${DEBIAN_VERSION}"
 ARG RUNNER_IMAGE="debian:${DEBIAN_VERSION}"
@@ -79,7 +83,7 @@ RUN mix release
 FROM ${RUNNER_IMAGE}
 
 RUN apt-get update -y && \
-  apt-get install -y libstdc++6 openssl libncurses5 locales ca-certificates \
+  apt-get install -y libstdc++6 openssl libncurses6 locales ca-certificates \
   && apt-get clean && rm -f /var/lib/apt/lists/*_*
 
 # Set the locale

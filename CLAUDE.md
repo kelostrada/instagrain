@@ -9,6 +9,8 @@ Instagram clone built with Elixir, Phoenix Framework, and Phoenix LiveView.
 - **Database**: PostgreSQL (via Ecto)
 - **Assets**: esbuild + Tailwind CSS
 - **HTTP Server**: Cowboy (via plug_cowboy)
+- **Object storage**: S3-compatible (MinIO) through ex_aws, with Req as its HTTP client (`config :ex_aws, :http_client`); hackney was dropped in 2026-11 because 1.x no longer gets security fixes
+- **Production image**: `Dockerfile` pins Elixir, OTP and the Debian release; keep OTP on a patched release (the three ARGs must name an existing `hexpm/elixir` tag)
 
 ## Features
 

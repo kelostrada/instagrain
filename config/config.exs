@@ -62,11 +62,13 @@ config :logger, :console,
 config :phoenix, :json_library, Jason
 
 # Pin ex_aws's HTTP client so a future default change can't silently break
-# uploads. recv_timeout bumped above the 8s default for slow paths through
-# the Cloudflare tunnel on the Pi.
+# uploads. Req (Finch/Mint underneath) since 2026-11: hackney 1.x, the client
+# before, has open security advisories that are only fixed in 4.x, and ex_aws
+# accepts hackney 1.x only. The 30 s receive timeout is kept from the hackney
+# setup (slow paths to the object store).
 config :ex_aws,
-  http_client: ExAws.Request.Hackney,
-  hackney_opts: [recv_timeout: 30_000]
+  http_client: ExAws.Request.Req,
+  req_opts: [receive_timeout: 30_000]
 
 # Import environment specific config. This must remain at the bottom
 # of this file so it overrides the configuration defined above.

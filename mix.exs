@@ -83,7 +83,9 @@ defmodule Instagrain.MixProject do
       {:ex_aws, "~> 2.5"},
       {:ex_aws_s3, "~> 2.5"},
       {:sweet_xml, "~> 0.7"},
-      {:hackney, "~> 1.20"},
+      # HTTP client for ex_aws (config :ex_aws, :http_client). Replaced hackney 1.x,
+      # which has open advisories and no fixed 1.x release, in 2026-11.
+      {:req, "~> 0.7"},
       {:credo, "~> 1.7", only: [:dev, :test], runtime: false}
     ]
   end
