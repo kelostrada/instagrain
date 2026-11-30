@@ -7,17 +7,18 @@
 # This file is based on these images:
 #
 #   - https://hub.docker.com/r/hexpm/elixir/tags - for the build image
-#   - https://hub.docker.com/_/debian?tab=tags&page=1&name=trixie-20261104-slim - for the release image
+#   - https://hub.docker.com/_/debian?tab=tags&page=1&name=trixie-20261123-slim - for the release image
 #   - https://pkgs.org/ - resource for finding needed packages
-#   - Ex: hexpm/elixir:1.19.7-erlang-28.5.0.8-debian-trixie-20261104-slim
+#   - Ex: hexpm/elixir:1.19.7-erlang-28.5.0.9-debian-trixie-20261123-slim
 #
-# Keep OTP on a patched release: 28.5.0.7/.8 fixed the TLS client bugs of autumn
-# 2026 (CVE-2026-89422, CVE-2026-94200). The three ARGs must name an existing
+# Keep OTP on a patched release: 28.5.0.7-.9 fixed the TLS client bugs of autumn
+# 2026 (CVE-2026-89422, CVE-2026-94200 and, only in 28.5.0.9, CVE-2026-124286: a
+# TLS 1.2 client accepted a server that sent no certificate). The three ARGs must name an existing
 # hexpm/elixir tag, and the same Debian tag must exist for the runner image.
 #
 ARG ELIXIR_VERSION=1.19.7
-ARG OTP_VERSION=28.5.0.8
-ARG DEBIAN_VERSION=trixie-20261104-slim
+ARG OTP_VERSION=28.5.0.9
+ARG DEBIAN_VERSION=trixie-20261123-slim
 
 ARG BUILDER_IMAGE="hexpm/elixir:${ELIXIR_VERSION}-erlang-${OTP_VERSION}-debian-${DEBIAN_VERSION}"
 ARG RUNNER_IMAGE="debian:${DEBIAN_VERSION}"
